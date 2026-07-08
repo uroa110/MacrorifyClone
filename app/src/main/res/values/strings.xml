@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Macrorify Clone</string>
+    <string name="accessibility_service_description">ให้แอปสามารถจำลองการแตะ/สไลด์บนหน้าจอเพื่อเล่น macro อัตโนมัติ</string>
+    <string name="btn_enable_accessibility">1. เปิด Accessibility Service</string>
+    <string name="btn_enable_overlay">2. อนุญาต Overlay</string>
+    <string name="btn_start_overlay">3. เริ่มปุ่มลอย</string>
+</resources>

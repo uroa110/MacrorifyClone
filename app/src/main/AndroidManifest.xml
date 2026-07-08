@@ -4,7 +4,9 @@
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.INTERNET" />
 
     <application
         android:allowBackup="true"
@@ -13,16 +15,18 @@
         android:theme="@style/Theme.MacrorifyClone"
         android:supportsRtl="true">
 
-        <activity
-            android:name=".MainActivity"
-            android:exported="true">
+        <activity android:name=".MainActivity" android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- Phase 2: Accessibility Service — หัวใจของ gesture dispatch -->
+        <activity android:name=".ui.MacroListActivity" android:exported="false" />
+        <activity android:name=".ui.ScriptEditorActivity" android:exported="false" />
+        <activity android:name=".ui.TemplateCropActivity" android:exported="false" />
+
+        <!-- Core Accessibility Service -->
         <service
             android:name=".service.ClickAccessibilityService"
             android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE"
@@ -35,7 +39,7 @@
                 android:resource="@xml/accessibility_service_config" />
         </service>
 
-        <!-- Phase 4: Floating overlay control -->
+        <!-- Floating overlay control -->
         <service
             android:name=".service.OverlayService"
             android:foregroundServiceType="specialUse"
@@ -44,6 +48,22 @@
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
                 android:value="macro-overlay-control" />
         </service>
+
+        <!-- Record mode overlay -->
+        <service
+            android:name=".service.RecordService"
+            android:foregroundServiceType="specialUse"
+            android:exported="false">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="macro-record" />
+        </service>
+
+        <!-- Screen capture for image/text detection -->
+        <service
+            android:name=".service.ScreenCaptureService"
+            android:foregroundServiceType="mediaProjection"
+            android:exported="false" />
 
     </application>
 </manifest>

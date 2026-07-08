@@ -2,8 +2,6 @@ package com.tafu.macrorifyclone.util
 
 import android.accessibilityservice.GestureDescription
 import android.graphics.Path
-import android.os.Build
-import androidx.annotation.RequiresApi
 import com.tafu.macrorifyclone.model.MacroAction
 
 /**
@@ -11,8 +9,9 @@ import com.tafu.macrorifyclone.model.MacroAction
  * ข้อจำกัดของ Android: StrokeDescription รองรับสูงสุด 10 fingers ต่อ gesture เดียว (GestureDescription.getMaxStrokeCount())
  * และ path แต่ละเส้น interpolate เป็นเส้นตรงระหว่าง waypoint ตาม duration ที่กำหนด
  */
-@RequiresApi(Build.VERSION_CODES.N)
 object GestureBuilder {
+
+    private const val MAX_FINGERS = 10  // Android GestureDescription รองรับสูงสุด 10 strokes
 
     fun build(action: MacroAction): GestureDescription? {
         val builder = GestureDescription.Builder()
@@ -36,7 +35,7 @@ object GestureBuilder {
             }
 
             is MacroAction.MultiFingerGesture -> {
-                if (action.fingers.isEmpty() || action.fingers.size > GestureDescription.getMaxStrokeCount()) {
+                if (action.fingers.isEmpty() || action.fingers.size > MAX_FINGERS) {
                     return null
                 }
                 action.fingers.forEach { points ->

@@ -4,24 +4,25 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:background="#CC222222"
-    android:padding="8dp">
+    android:padding="4dp">
 
-    <Button
-        android:id="@+id/btnOverlayPlay"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="▶" />
-
-    <Button
-        android:id="@+id/btnOverlayPause"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="⏸" />
-
-    <Button
-        android:id="@+id/btnOverlayStop"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:text="⏹" />
+    <Button android:id="@+id/btnOverlayDrag"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="0dp" android:text="⠿" />
+    <Button android:id="@+id/btnOverlayPlay"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="0dp" android:text="▶" />
+    <Button android:id="@+id/btnOverlayPause"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="0dp" android:text="⏸" />
+    <Button android:id="@+id/btnOverlayStop"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="0dp" android:text="⏹" />
+    <Button android:id="@+id/btnOverlayRecord"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="0dp" android:text="⏺" />
+    <Button android:id="@+id/btnOverlayCapture"
+        android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:minWidth="0dp" android:text="📷" />
 
 </LinearLayout>
